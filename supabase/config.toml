@@ -1,0 +1,7 @@
+project_id = "feeling-quiz"
+
+[auth]
+enable_anonymous_sign_ins = true
+
+[functions.quiz-reports]
+verify_jwt = true
