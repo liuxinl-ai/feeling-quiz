@@ -1,0 +1,34 @@
+const reverseQuestions=questions.map((_,i)=>questions.length-1-i);
+function isValidAnswer(index,value){return Number.isInteger(index)&&index>=0&&index<questions.length&&Number.isInteger(value)&&value>=0&&value<questions[index].options.length;}
+function calculate(answers){
+  if(!Array.isArray(answers)||answers.length!==questions.length||Array.from(answers).some((v,i)=>!isValidAnswer(i,v)))throw new Error('请完成全部25道情境题后再生成报告。');
+  const selected=answers.map((v,i)=>questions[i].options[v]);
+  const raw=Object.fromEntries(types.map(t=>[t.id,0]));
+  const primaryHits=Object.fromEntries(types.map(t=>[t.id,0]));
+  const blocks=Object.fromEntries(types.map(t=>[t.id,Array(5).fill(0)]));
+  selected.forEach((option,i)=>{
+    primaryHits[option.primary]++;
+    for(const [id,points] of Object.entries(option.weights)){raw[id]+=points;blocks[id][Math.floor(i/5)]+=points;}
+  });
+  const compareEvidence=(a,b)=>{
+    let diff=primaryHits[b.id]-primaryHits[a.id];if(diff)return diff;
+    // Every five-question block offers every type one primary and one secondary opportunity.
+    for(let block=4;block>=0;block--){diff=blocks[b.id][block]-blocks[a.id][block];if(diff)return diff;}
+    for(const i of reverseQuestions){diff=(selected[i].weights[b.id]||0)-(selected[i].weights[a.id]||0);if(diff)return diff;}
+    return a.index-b.index;
+  };
+  const ranked=types.map((t,index)=>({...t,index,raw:raw[t.id],primaryHits:primaryHits[t.id],bonus:0,score:raw[t.id]}));
+  ranked.sort((a,b)=>b.raw-a.raw||compareEvidence(a,b));
+  const decisionBonusUsed=ranked[0].raw===ranked[1].raw;
+  if(decisionBonusUsed){ranked[0].bonus=1;ranked[0].score++;}
+  ranked.sort((a,b)=>b.score-a.score||compareEvidence(a,b));
+  const total=ranked.reduce((sum,t)=>sum+t.score,0);
+  ranked.forEach(t=>{t.exact=t.score/total*1000;t.units=Math.floor(t.exact);});
+  const byRemainder=[...ranked].sort((a,b)=>(b.exact-b.units)-(a.exact-a.units)||ranked.indexOf(a)-ranked.indexOf(b));
+  const remaining=1000-ranked.reduce((sum,t)=>sum+t.units,0);
+  for(let i=0;i<remaining;i++)byRemainder[i].units++;
+  ranked.forEach(t=>t.percent=t.units/10);
+  return {ranked,primary:ranked[0],secondary:ranked[1],total,decisionBonusUsed,close:ranked[0].raw-ranked[1].raw<=2};
+}
+root.FeelingQuiz={version:3,title:'20种情感人设测试',types,questions,isValidAnswer,calculate};
+if(typeof module!=='undefined')module.exports=root.FeelingQuiz;

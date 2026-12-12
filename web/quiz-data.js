@@ -1,6 +1,6 @@
-/* 原创情境选择题；网络人设趣味探索，非心理诊断量表。 */
 (function(root){
-  const types=[
+'use strict';
+const types=[
   {
     "id": "gravity",
     "name": "重力系",
@@ -252,1707 +252,755 @@
     "phrase": "“我会开玩笑，但这句话是认真的：我想继续了解你。”",
     "action": "在一次轻松互动之后，补上一句不带玩笑的真实态度，给对方可以信任的信息。",
     "measure": "轻快调情、玩味表达与对严肃表态的回避；不将它与有边界感、不给关系施压的浮力系混为一谈。"
+  },
+  {
+    "id": "yandere",
+    "name": "病娇系",
+    "en": "EXCLUSIVE ATTACHMENT",
+    "color": "#a84062",
+    "bg": "#f8dfeb",
+    "symbol": "♥",
+    "tag": "很想成为唯一，也需要给彼此留出空间",
+    "keywords": [
+      "排他",
+      "执念",
+      "优先感"
+    ],
+    "intro": "你可能格外在意自己是不是对方最特别的人。当注意力被分走时，比起单纯少聊几句，你更容易被“这份亲近还属于我吗”牵动。这里借用网络角色标签描述本次选择中的排他倾向。",
+    "strength": "你重视关系的独特性，也愿意记住属于彼此的细节。把这份认真变成清楚、双方自愿的约定，会比反复争取优先更踏实。",
+    "friction": "想被放在首位，容易慢慢变成想占满对方的时间和注意力。关系中的在意需要与双方的自主、社交和边界并存。",
+    "need": "明确的关系定位、真诚的承诺，以及能够谈不安而不靠限制对方换安心的沟通。",
+    "phrase": "“我有点在意自己是不是被重视。我们可以聊聊彼此期待的优先级吗？”",
+    "action": "下次想确认对方和谁在一起时，先把真实需要说成一句具体请求，给对方保留自主回应的空间。",
+    "measure": "对独占亲近、优先地位的重视；与重力系愿意投入经营、依赖系需要日常陪伴、控制系干预安排分别观察。"
+  },
+  {
+    "id": "control",
+    "name": "控制系",
+    "en": "TAKING THE LEAD",
+    "color": "#6c558d",
+    "bg": "#e9e1f2",
+    "symbol": "⌘",
+    "tag": "想把节奏握稳，也需要让对方参与",
+    "keywords": [
+      "主导",
+      "安排",
+      "规则"
+    ],
+    "intro": "遇到不确定，你更容易先想好方案、约定规则，希望相处按可预期的方式推进。你在关系里常主动掌握节奏，也可能对临时变化比较不适应。",
+    "strength": "你愿意规划和推动事情，能够把模糊的想法变成具体安排。让双方共同参与时，这份组织能力很有用。",
+    "friction": "计划做得越完整，越容易把不同意见听成对安排的打乱。替对方省事之前，也要确认对方是否愿意按你的方式来。",
+    "need": "可沟通的计划、提前说明的变化，以及双方都有选择权的约定。",
+    "phrase": "“我有一个安排，你愿意一起看看吗？不合适的地方我们可以改。”",
+    "action": "下一次提出方案时，留出至少一个真正由对方决定的部分，练习把主导变成协作。",
+    "measure": "面对不确定时主导规则和安排的倾向；与守护系解决实际需要、清醒系守住自己的边界分开观察。"
+  },
+  {
+    "id": "regret",
+    "name": "残念系",
+    "en": "UNFINISHED FEELINGS",
+    "color": "#887048",
+    "bg": "#f3eadb",
+    "symbol": "↺",
+    "tag": "故事已经向前，心里仍有没说完的话",
+    "keywords": [
+      "遗憾",
+      "念旧",
+      "未竟心事"
+    ],
+    "intro": "一些错过的约定、没说出口的话或没有好好结束的片段，容易在你心里停留。你可能反复回想“如果当时换一种做法”，希望把未完成的部分补回来。",
+    "strength": "你珍惜共同经历，也愿意认真对待关系的来路。过去的经验经过整理，可以成为理解当下的线索。",
+    "friction": "如果一直试图用现在补齐过去，你可能忽略了眼前的人和关系已经变化。遗憾需要被承认，也需要留出往前走的空间。",
+    "need": "对过去的理解、能够说完的话，以及给没有答案的故事一个自己的收尾。",
+    "phrase": "“那件事我其实还记着。我想把当时没表达清楚的感受说完。”",
+    "action": "写下那段遗憾中仍能做的一件事和已经无法改变的一件事，把行动留给前者。",
+    "measure": "本测试中的残念特指对错过和未完成关系的留恋，重点是过去的遗憾，而非单纯近期的低落。"
+  },
+  {
+    "id": "quiet",
+    "name": "三无系",
+    "en": "QUIET EXPRESSION",
+    "color": "#5b7082",
+    "bg": "#e4ecf2",
+    "symbol": "· ·",
+    "tag": "表情和话语很少，心事有自己的音量",
+    "keywords": [
+      "少言",
+      "淡表情",
+      "难表露"
+    ],
+    "intro": "你更习惯简短、必要的回应，情绪也未必会明显写在脸上。熟悉你的人，可能需要从小动作和持续的相处里慢慢读懂你的在意。",
+    "strength": "你的表达节制、直接，较少为了迎合场面勉强自己。稳定而细小的回应，也能让亲近的人认识真实的你。",
+    "friction": "你觉得已经表达过了，对方却可能只接收到一个很淡的回应。重要时刻多说一句，能减少许多猜测。",
+    "need": "允许少言的相处方式，以及愿意直接询问、认真听你简短回答的人。",
+    "phrase": "“我表达得比较少，但这件事我很在意，也有在认真听。”",
+    "action": "挑一个平常只回“嗯”的时刻，补上一句自己的感受或打算，让回应更容易被看见。",
+    "measure": "言语、表情和外显反馈较少的表达方式；与深海系先深入消化再分享的内在过程分开观察。"
+  },
+  {
+    "id": "contrast",
+    "name": "反差系",
+    "en": "ANOTHER SIDE",
+    "color": "#87609a",
+    "bg": "#f0e2f4",
+    "symbol": "◐",
+    "tag": "再熟一点，你会看见我的另一面",
+    "keywords": [
+      "反差",
+      "私下解锁",
+      "切换"
+    ],
+    "intro": "初见时和熟悉后，你可能给人很不一样的感觉。公开场合收着的活泼、黏人或孩子气，常在真正亲近的人面前才自然出现。",
+    "strength": "你有丰富而多面的表达，也会在信任中逐渐展示更多自己。亲近你，是一个不断认识新侧面的过程。",
+    "friction": "如果两种状态差别很大，又很少解释，对方可能一时不清楚该怎样靠近。你可以慢慢说明哪些场合让自己更自在。",
+    "need": "被允许有不同侧面，以及无需始终维持第一印象的亲近感。",
+    "phrase": "“在人多的时候我会收着一点，和你单独相处时才比较放松。”",
+    "action": "主动分享一个与你第一印象不同的小爱好或习惯，让另一面有一个自然的入口。",
+    "measure": "随熟悉程度、对象或公开私下场景出现的明显表达差异；不把任何一次嘴硬或情绪变化都算作反差。"
+  },
+  {
+    "id": "tsundere",
+    "name": "傲娇系",
+    "en": "SHY AFFECTION",
+    "color": "#b56572",
+    "bg": "#f9e3e7",
+    "symbol": "⌁",
+    "tag": "嘴上轻轻否认，关心却先露了馅",
+    "keywords": [
+      "嘴硬",
+      "害羞",
+      "心软"
+    ],
+    "intro": "被看穿在意时，你可能先否认、淡化，或说一句带点刺的话。真正的心意却常在记住细节、愿意陪伴和顺手帮忙时流露出来。",
+    "strength": "你的关心常藏在具体行动里，建立信任后也能显露柔软和可爱的一面。把行动和清楚的表达配在一起，会更容易被理解。",
+    "friction": "你想掩饰害羞，对方却可能把否认当成真的拒绝。关心不必每次都让别人猜出来。",
+    "need": "不被当众戳破的体贴，以及可以慢慢练习直接表达的安全氛围。",
+    "phrase": "“我刚才有点不好意思。其实我确实挺想和你待在一起的。”",
+    "action": "下次准备淡化好感时，保留一句直白的肯定，再用你习惯的方式继续相处。",
+    "measure": "掩饰好感时的否认与害羞；与傲沉系事后自责消沉、暴娇系当下的强烈外放反应分别观察。"
+  },
+  {
+    "id": "natural",
+    "name": "天然系",
+    "en": "UNGUARDED EASE",
+    "color": "#568064",
+    "bg": "#e1f0df",
+    "symbol": "✿",
+    "tag": "顺着真心说话，偶尔慢半拍才懂暗示",
+    "keywords": [
+      "直白",
+      "自然",
+      "慢半拍"
+    ],
+    "intro": "你常按话语本来的意思回应，很少预先设计每句话会带来什么效果。别人觉得暧昧或需要绕个弯的时刻，你可能正自然地表达自己的想法。",
+    "strength": "你的坦率和少设防能让相处轻松，也常带来意料之外的可爱和真诚。",
+    "friction": "太依赖字面意思时，可能错过对方没有直接说出的邀请或不舒服。遇到拿不准的氛围，补问一句会更稳妥。",
+    "need": "清楚直白的沟通，以及可以坦然询问“你刚才是什么意思”的关系。",
+    "phrase": "“我可能没听懂你的暗示，你是想让我陪你一起去吗？”",
+    "action": "在一次拿不准的对话里，直接确认对方的期待，再决定自己的回应。",
+    "measure": "不刻意设计的直白表达、对暗示的字面理解；与清醒系在理解情境后主动权衡边界分开观察。"
+  },
+  {
+    "id": "explosive",
+    "name": "暴娇系",
+    "en": "FIERY EXPRESSION",
+    "color": "#b86741",
+    "bg": "#fbe5d7",
+    "symbol": "ϟ·",
+    "tag": "语气先急了，柔软还藏在后面",
+    "keywords": [
+      "急切",
+      "外放",
+      "藏着软心"
+    ],
+    "intro": "在意被戳中或事情突然变化时，你可能先着急、语气变强，平静下来后又想靠近和关心。这个标签在本测试里关注强烈表达与柔软心意并存的方式。",
+    "strength": "你的反应直接、能量充足，也愿意为在意的事立即行动。把这股能量用在说明需要和修复相处上，会更有力量。",
+    "friction": "强硬的表达容易盖住真实的关心，让对方先感到被冲撞。情绪可以被表达，双方的尊重和安全也需要被守住。",
+    "need": "能暂停、能重新说一遍的沟通空间，以及双方都明确的表达边界。",
+    "phrase": "“我有点急，刚才语气太重。我缓一下，再把在意的事说清楚。”",
+    "action": "察觉自己声音变强时，先暂停几次呼吸，用一句“我希望……”替换质问的开头。",
+    "measure": "当下急切、易怒或强硬的外放表达；与地雷系被细微信号触动、傲娇系害羞否认区分。"
   }
 ];
-  const questions=[
+const questions=[
   {
-    "id": "cancel-date",
-    "scene": "约会变化",
-    "text": "你已经出门，对方却临时取消了今晚的约会，只说“今天不太方便”。你更可能怎么做？",
+    "id": "slow-reply",
+    "scene": "聊天节奏",
+    "text": "你给在意的人发了条日常消息，过了几小时还没回复。你通常先怎么做？",
     "options": [
       {
-        "text": "先问清取消的原因，还想确认对方是不是仍然很想见我。",
-        "primary": "gravity",
+        "primary": "quiet",
+        "text": "先放着；即使心里在意，通常也不会再发什么。",
         "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "问能不能晚点通个电话，不见面也想有一点陪伴。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "先问是不是遇到了麻烦，看看有什么能帮忙处理。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
+          "quiet": 3,
           "moon": 1
         }
       },
       {
-        "text": "回一句“先照顾好自己”，把今晚留给自己，不再追问。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "表面说“好，下次吧”，回去后独自反复想这次取消。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "说“没事”，却逐渐怀疑是不是和我见面让人觉得麻烦。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "sharp-remark",
-    "scene": "争执之后",
-    "text": "聊天时你语气有点重，对方停了几秒，说“你刚才那句话让我不舒服”。你接下来会？",
-    "options": [
-      {
-        "text": "先放软语气听对方说，但暂时不讲自己刚才为什么难受。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "先停下来，等独处时理顺感受，再找机会解释。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "很快觉得是自己又把事情弄坏了，之后也没什么心情说话。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "脱口而出“我不是那个意思”，越解释越硬，事后又很后悔。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "立刻觉得自己的委屈也没被看见，语气和情绪一起上来。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "问清哪句话伤到了对方，先想办法把这个误会补上。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "unanswered",
-    "scene": "等待回应",
-    "text": "你认真分享了一件事，对方看过后只回了一个表情，接着去忙别的了。你会？",
-    "options": [
-      {
-        "text": "回一句“行，你忙”，看起来不在乎，之后却后悔太冷淡。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "马上问“你是不是不想听”，很难压住当下的失落。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "等对方不忙时，直接说我想要的是认真听完，而不只是表情。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "先去做自己的事，等有别的想聊的内容时再自然接上。",
         "primary": "buoyancy",
+        "text": "先忙自己的事，等对方有空再接着聊。",
         "weights": {
           "buoyancy": 3,
-          "clear": 1
+          "natural": 1
         }
       },
       {
-        "text": "也回个表情结束聊天，把没说完的感受先留在心里。",
-        "primary": "ocean",
+        "primary": "landmine",
+        "text": "看看对方是不是只没回我，心情会被这个小变化牵动。",
         "weights": {
-          "ocean": 3,
+          "landmine": 3,
           "utsu": 1
         }
       },
       {
-        "text": "不再继续讲，想着可能自己的分享本来就没什么意思。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "public-joke",
-    "scene": "公开场合",
-    "text": "聚会时，对方拿你的一件小糗事开玩笑，大家笑了起来。你当下更可能？",
-    "options": [
-      {
-        "text": "觉得只是一个插曲，换个话题后就继续玩，不想再追究。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "顺势开个更俏皮的玩笑，把对方也拉进这个互动里。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "把这件事编成一个离奇的角色设定，用自己的怪梗接住。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "硬邦邦地反击一句，回去后又担心自己让对方下不来台。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "笑不出来，马上表现出不高兴，希望对方当场意识到。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "直接说这个话题让我不舒服，哪怕现场会安静一下。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "separate-weekend",
-    "scene": "独处与陪伴",
-    "text": "周末你想约对方，对方却说想一个人过，暂时也没有补约的打算。你会？",
-    "options": [
-      {
-        "text": "想知道为什么宁愿独处也不见我，需要一个更确定的解释。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "问能不能保留十分钟通话，完全不联系会让我有点不踏实。",
         "primary": "depend",
+        "text": "再分享一件小事或问一句在忙吗，想把联系接回来。",
         "weights": {
           "depend": 3,
+          "yandere": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "free-afternoon",
+    "scene": "一起安排",
+    "text": "你们终于都有半天空闲，但还没定去哪儿。你更可能怎么推进？",
+    "options": [
+      {
+        "primary": "guard",
+        "text": "先了解对方最近累不累，找个省心、舒服的安排。",
+        "weights": {
+          "guard": 3,
           "gravity": 1
         }
       },
       {
-        "text": "说明我原本的期待，再约定彼此都能接受的见面频率。",
+        "primary": "control",
+        "text": "先把时间和路线排出来，后面最好就照这个方案走。",
+        "weights": {
+          "control": 3,
+          "landmine": 1
+        }
+      },
+      {
+        "primary": "yandere",
+        "text": "去哪儿都行，更想确认这半天只留给我们，不再约别人。",
+        "weights": {
+          "yandere": 3,
+          "depend": 1
+        }
+      },
+      {
         "primary": "clear",
+        "text": "各说一个想去的地方，再谈预算和时间，一起选。",
         "weights": {
           "clear": 3,
           "buoyancy": 1
         }
-      },
+      }
+    ]
+  },
+  {
+    "id": "friends-tease",
+    "scene": "被人起哄",
+    "text": "朋友当着对方的面打趣：“你是不是特别在意这个人？”你的第一反应更像哪种？",
+    "options": [
       {
-        "text": "理解这种需要，立刻安排自己的周末，不急着把下次定下来。",
-        "primary": "buoyancy",
+        "primary": "natural",
+        "text": "认真回答自己在意哪些地方，后来才意识到大家是在起哄。",
         "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "半开玩笑地说“那我去找别的乐子啦”，看看对方的反应。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
+          "natural": 3,
           "signal": 1
         }
       },
       {
-        "text": "提议各自过一天，再交换一份“独处探险报告”，也算连接。",
-        "primary": "signal",
+        "primary": "tsundere",
+        "text": "嘴上说“哪有”，但还是会悄悄留意对方的反应。",
         "weights": {
-          "signal": 3,
+          "tsundere": 3,
+          "tsunkure": 1
+        }
+      },
+      {
+        "primary": "explosive",
+        "text": "立刻有点急，叫朋友别起哄，缓下来又会偷偷关心对方。",
+        "weights": {
+          "explosive": 3,
+          "control": 1
+        }
+      },
+      {
+        "primary": "contrast",
+        "text": "在人前先收着，等只有我们时又会明显亲近起来。",
+        "weights": {
+          "contrast": 3,
           "flirt": 1
         }
       }
     ]
   },
   {
-    "id": "ambiguous-invite",
-    "scene": "暧昧试探",
-    "text": "你想约一个有好感的人，对方问“怎么突然想见我？”你最自然的回答是？",
+    "id": "cancel-meeting",
+    "scene": "临时改约",
+    "text": "对方临时取消了你很期待的一次见面，说今天实在抽不开身。你更常怎么回应？",
     "options": [
       {
-        "text": "“觉得你可能需要放松一下。不过你想独处也完全可以。”",
-        "primary": "moon",
+        "primary": "gravity",
+        "text": "告诉对方自己有多期待，再认真约一个能兑现的时间。",
         "weights": {
-          "moon": 3,
+          "gravity": 3,
           "guard": 1
         }
       },
       {
-        "text": "“因为今天的我很好看，不见一下可惜了。”先把气氛聊热。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "“我给你留了一个现场才能解锁的隐藏剧情。”用自己的暗号邀约。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "“我最近一直想见你，也希望你能专门为我留出这段时间。”",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "“没什么大事，就是想和你一起吃饭、待一会儿。”",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "“你不是说最近很累吗，想带你吃点好的，顺便听你聊聊。”",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "busy-month",
-    "scene": "忙碌阶段",
-    "text": "对方接下来一个月会很忙，能分给你的时间明显减少。你首先会做什么？",
-    "options": [
-      {
-        "text": "商量一个固定的小联系，比如每天睡前说几句话。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "记下对方最忙的时间，想办法分担吃饭、跑腿等小事。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "告诉对方需要时可以找我，同时不把自己的生活完全挪过去。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "不主动增加压力，把想念写下来，等对方有空再慢慢说。",
         "primary": "ocean",
+        "text": "先接受改期，把失落留在心里，想清楚后再慢慢说。",
         "weights": {
           "ocean": 3,
-          "utsu": 1
+          "quiet": 1
         }
       },
       {
-        "text": "尽量不打扰，却会越来越觉得自己的需要不值得被提起。",
         "primary": "utsu",
+        "text": "先说没事，之后却容易想，是不是跟我见面不够有意思。",
         "weights": {
           "utsu": 3,
-          "ocean": 1
+          "regret": 1
         }
       },
       {
-        "text": "确认这段时间自己在对方心里的位置，会不会也跟着退后。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "hard-day",
-    "scene": "难过的一晚",
-    "text": "晚上对方说“今天很糟，但我现在也说不清”。你更可能给出哪种回应？",
-    "options": [
-      {
-        "text": "分享一段自己相似的经历，用更深一点的交流接近对方。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "很想安慰，却担心说错，最后只发几句试探的关心。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "说“早跟你说别太逞强”，发出去后又懊恼自己不够温柔。",
         "primary": "tsunkure",
+        "text": "当下回得有点硬，过后又后悔自己是不是说重了。",
         "weights": {
           "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "因为对方不愿说清楚而着急，很快追问是不是也在躲着我。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "“我能替你做哪件事？要不要我帮你把明天的安排理一理？”",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "“不想说也没关系，我陪你坐会儿，之后再各自休息。”",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
+          "explosive": 1
         }
       }
     ]
   },
   {
-    "id": "need-space",
-    "scene": "关系节奏",
-    "text": "对方说“最近有点太黏了，我想把联系减少一些”。你听完最可能？",
+    "id": "old-photo",
+    "scene": "旧日片段",
+    "text": "整理手机时，你翻到一张和重要的人一起拍的旧照片。你更容易做什么？",
     "options": [
       {
-        "text": "马上觉得自己被推开了，急着追问这是不是分开的前兆。",
-        "primary": "landmine",
+        "primary": "moon",
+        "text": "安静地笑一下、把照片收好，珍惜那段温暖，也不急着打扰。",
         "weights": {
-          "landmine": 3,
-          "tsunkure": 1
+          "moon": 3,
+          "clear": 1
         }
       },
       {
-        "text": "问清“减少”具体指什么，同时说出我能够接受的范围。",
-        "primary": "clear",
+        "primary": "flirt",
+        "text": "发给对方，配句玩笑，看看还能不能逗出一点心动。",
         "weights": {
-          "clear": 3,
-          "buoyancy": 1
+          "flirt": 3,
+          "tsundere": 1
         }
       },
       {
-        "text": "同意各自松一松，联系自然减少也不急着给它下结论。",
+        "primary": "signal",
+        "text": "从照片里的小细节想起有趣的故事，想和对方接着聊只有我们懂的回忆。",
+        "weights": {
+          "signal": 3,
+          "contrast": 1
+        }
+      },
+      {
+        "primary": "regret",
+        "text": "想起当时没说完的话，忍不住设想如果那次做法不同会怎样。",
+        "weights": {
+          "regret": 3,
+          "ocean": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "plan-changes",
+    "scene": "计划有变",
+    "text": "原本说好的活动临时变了，你们需要重新决定接下来做什么。你通常会？",
+    "options": [
+      {
         "primary": "buoyancy",
+        "text": "就地看看还有什么好玩的，换一种安排也可以。",
         "weights": {
           "buoyancy": 3,
           "clear": 1
         }
       },
       {
-        "text": "先接受这个安排，真实的难受等自己想清楚后再表达。",
-        "primary": "ocean",
+        "primary": "guard",
+        "text": "先处理大家眼前的不方便，比如找地方休息或解决交通。",
         "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "答应少联系，之后很长时间都在想是不是自己太令人厌烦。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "说“随便，我本来也没多想聊”，挂掉后却开始自责。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "missed-hint",
-    "scene": "暗示落空",
-    "text": "你精心发了一条带暗示的动态，对方却只评论“照片拍得不错”。你会？",
-    "options": [
-      {
-        "text": "回复“只夸照片，不夸我吗”，继续把话题往暧昧里带。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "再丢一个同系列暗号，想看看对方究竟能不能对上频道。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "回“也没特意拍”，之后又懊恼自己把示好的机会挡回去了。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "一下子有些生气，觉得对方明明应该看出我想表达什么。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "换成私聊直接表达意思，不再让一条动态承担试探的任务。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "没接住也就算了，发动态的快乐并不全取决于这个回应。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "different-interest",
-    "scene": "兴趣差异",
-    "text": "你喜欢的小众作品，对方看了十分钟就说“完全不知道哪里好看”。你会？",
-    "options": [
-      {
-        "text": "换成对方也有兴趣的内容，我更想要一起做点什么。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
+          "guard": 3,
           "gravity": 1
         }
       },
       {
-        "text": "问对方不喜欢什么，也说明我希望兴趣被尊重，不要求一起喜欢。",
-        "primary": "clear",
+        "primary": "control",
+        "text": "马上重新排好后续步骤，不太愿意边走边临时决定。",
         "weights": {
-          "clear": 3,
-          "buoyancy": 1
+          "control": 3,
+          "landmine": 1
         }
       },
       {
-        "text": "那就各看各的，这点喜好不同并不妨碍其他相处。",
-        "primary": "buoyancy",
+        "primary": "explosive",
+        "text": "先急着抱怨两句，情绪过去后再一起想办法。",
         "weights": {
-          "buoyancy": 3,
-          "clear": 1
+          "explosive": 3,
+          "tsundere": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "someone-cares",
+    "scene": "收到关心",
+    "text": "你有些累，对方主动问你还好吗，想陪你聊聊。你更可能怎么回应？",
+    "options": [
+      {
+        "primary": "depend",
+        "text": "顺势多聊一会儿，有人陪着就会舒服不少。",
+        "weights": {
+          "depend": 3,
+          "natural": 1
         }
       },
       {
-        "text": "说“那你负责看我，我负责看它”，先用调侃让对方留下。",
-        "primary": "flirt",
+        "primary": "moon",
+        "text": "谢谢对方的体贴，聊一点就好，剩下的想自己安静待会儿。",
         "weights": {
-          "flirt": 3,
+          "moon": 3,
+          "guard": 1
+        }
+      },
+      {
+        "primary": "tsundere",
+        "text": "说“也没那么严重”，但会接受陪伴，心里其实很受用。",
+        "weights": {
+          "tsundere": 3,
+          "contrast": 1
+        }
+      },
+      {
+        "primary": "quiet",
+        "text": "简短说一下自己的状态，很难一下子讲出很多感受。",
+        "weights": {
+          "quiet": 3,
+          "ocean": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "after-gathering",
+    "scene": "人前人后",
+    "text": "一次聚会结束后，只剩你和比较亲近的人一起走。你的状态通常有什么变化？",
+    "options": [
+      {
+        "primary": "ocean",
+        "text": "慢慢聊聚会里真正触动自己的部分，不一定马上打开话匣子。",
+        "weights": {
+          "ocean": 3,
+          "quiet": 1
+        }
+      },
+      {
+        "primary": "contrast",
+        "text": "会切换得很明显：在人前收着的黏人、话多或孩子气都出来了。",
+        "weights": {
+          "contrast": 3,
           "signal": 1
         }
       },
       {
-        "text": "特别想解释其中独特的逻辑，希望对方至少能接住那个关键点。",
-        "primary": "signal",
+        "primary": "tsunkure",
+        "text": "会回想自己刚才有没有故作冷淡，说了什么让人不舒服的话。",
         "weights": {
-          "signal": 3,
-          "flirt": 1
+          "tsunkure": 3,
+          "utsu": 1
         }
       },
       {
-        "text": "比作品更在意对方愿不愿意为了我继续了解这件事。",
-        "primary": "gravity",
+        "primary": "flirt",
+        "text": "找个轻松的话头，逗一逗对方，让气氛更亲近。",
         "weights": {
-          "gravity": 3,
-          "depend": 1
+          "flirt": 3,
+          "buoyancy": 1
         }
       }
     ]
   },
   {
     "id": "new-friend",
-    "scene": "在意与吃醋",
-    "text": "聚会后，对方很兴奋地提起刚认识的人，说“我们太聊得来了”。你第一反应是？",
+    "scene": "注意力分配",
+    "text": "对方提起一位最近很聊得来的新朋友。你更接近哪种反应？",
     "options": [
       {
-        "text": "笑着问“有我会聊吗”，把一点吃醋包装成调情。",
-        "primary": "flirt",
+        "primary": "clear",
+        "text": "正常听对方分享，有涉及彼此边界的地方再直接聊清楚。",
         "weights": {
-          "flirt": 3,
-          "signal": 1
+          "clear": 3,
+          "moon": 1
         }
       },
       {
-        "text": "好奇他们聊到了什么，想试试那个人能不能接住我的奇怪话题。",
+        "primary": "gravity",
+        "text": "会在意自己是否仍被重视，想确认我们之间的关系和投入。",
+        "weights": {
+          "gravity": 3,
+          "regret": 1
+        }
+      },
+      {
+        "primary": "landmine",
+        "text": "会捕捉对方提起那个人时的语气，情绪可能一下子有点变化。",
+        "weights": {
+          "landmine": 3,
+          "explosive": 1
+        }
+      },
+      {
+        "primary": "yandere",
+        "text": "会特别留意那个人和对方的亲近程度，想把注意力拉回我们之间。",
+        "weights": {
+          "yandere": 3,
+          "control": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "hidden-hint",
+    "scene": "话里的意思",
+    "text": "对方忽然说：“以前那家店，我好久没去了。”你通常最先想到什么？",
+    "options": [
+      {
+        "primary": "utsu",
+        "text": "如果最近相处不太顺，会先担心对方是不是在怀念以前更好的时候。",
+        "weights": {
+          "utsu": 3,
+          "tsunkure": 1
+        }
+      },
+      {
         "primary": "signal",
+        "text": "想起那家店关联的歌、画面或小故事，话题一下跳出去。",
         "weights": {
           "signal": 3,
           "flirt": 1
         }
       },
       {
-        "text": "想确认那种投契会不会让自己不再是最特别的那一个。",
-        "primary": "gravity",
+        "primary": "regret",
+        "text": "想起上次在那里没说完、没做好的事，心里会多停留一会儿。",
         "weights": {
-          "gravity": 3,
+          "regret": 3,
+          "yandere": 1
+        }
+      },
+      {
+        "primary": "natural",
+        "text": "先顺着字面聊那家店，未必马上听出是在暗示一起去。",
+        "weights": {
+          "natural": 3,
           "depend": 1
-        }
-      },
-      {
-        "text": "提议下次带上我，也想参与对方正在感兴趣的生活。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "先问这次聚会玩得累不累，顺着对方的开心继续听。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "认真听对方分享，但不会因为这段兴奋就立刻追求更紧的绑定。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
         }
       }
     ]
   },
   {
-    "id": "your-bad-day",
-    "scene": "表达需要",
-    "text": "轮到你今天状态很差，对方问“要不要我做点什么？”你最可能怎么回答？",
+    "id": "small-disagreement",
+    "scene": "意见不一致",
+    "text": "你认真提出一个想法，对方却不太赞同。你最常见的后续是？",
     "options": [
       {
-        "text": "“先帮我处理一件眼前的小事吧。”有具体分担才比较能放松。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "“陪我聊一小会儿就好，之后我想自己待着。”",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "“让我先缓一下，等我组织好语言再告诉你发生了什么。”",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "明明想被安慰，却还是说“没事，不用管我”，然后独自低落。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "“我想确认不管状态怎样，你都还是站在我这边的。”",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "“能陪我待一会儿吗？做什么都行，有你在就好一点。”",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "repair-after-conflict",
-    "scene": "收到道歉",
-    "text": "争执后对方认真道歉，说“我想把这件事处理好”。你最想马上做什么？",
-    "options": [
-      {
-        "text": "接受道歉，却还是反复想着自己是不是也不值得被好好对待。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "嘴上仍说“现在才知道”，之后又后悔没有接住对方的示好。",
         "primary": "tsunkure",
+        "text": "当下先坚持自己的说法，过后又惦记着语气是不是太硬。",
         "weights": {
           "tsunkure": 3,
-          "landmine": 1
+          "tsundere": 1
         }
       },
       {
-        "text": "一时还压不住委屈，先把刚才没有说完的不满都讲出来。",
-        "primary": "landmine",
+        "primary": "explosive",
+        "text": "会马上急起来，语气先变重，平静下来才能好好讨论。",
         "weights": {
-          "landmine": 3,
-          "tsunkure": 1
+          "explosive": 3,
+          "contrast": 1
         }
       },
       {
-        "text": "一起列出接下来能调整的小事，让道歉变成实际的改变。",
-        "primary": "guard",
+        "primary": "clear",
+        "text": "先听听不同意的原因，再说自己在意什么，看看哪里能调整。",
         "weights": {
-          "guard": 3,
-          "moon": 1
+          "clear": 3,
+          "control": 1
         }
       },
       {
-        "text": "先让对方知道我听见了，但不急着把自己全部的伤心讲出来。",
-        "primary": "moon",
+        "primary": "utsu",
+        "text": "先把话收回去，容易想是不是自己的想法本来就不值得被认真听。",
         "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "要一点时间整理，再把这次争执触动的旧感受一并说清。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
+          "utsu": 3,
+          "regret": 1
         }
       }
     ]
   },
   {
-    "id": "overnight-silence",
-    "scene": "联络中断",
-    "text": "你们平时会道晚安，今晚对方忘了，第二天只说昨晚太困。你会？",
+    "id": "closer-connection",
+    "scene": "想更亲近",
+    "text": "你想和一个人更亲近一些。哪种相处节奏让你更自然？",
     "options": [
       {
-        "text": "说我在意这个习惯，商量困的时候能否提前简单说一声。",
-        "primary": "clear",
+        "primary": "moon",
+        "text": "先温柔地陪着、听着，自己的私事想一点点再交出去。",
         "weights": {
-          "clear": 3,
-          "buoyancy": 1
+          "moon": 3,
+          "quiet": 1
         }
       },
       {
-        "text": "偶尔少一句没什么，继续聊今天的新鲜事，不想补做解释。",
+        "primary": "yandere",
+        "text": "想多创造只有我们两个人的时段，也会在意这种亲近是否独属于我。",
+        "weights": {
+          "yandere": 3,
+          "gravity": 1
+        }
+      },
+      {
         "primary": "buoyancy",
+        "text": "有空就见、聊得来就聊，不必很快规定频率和进度。",
         "weights": {
           "buoyancy": 3,
           "clear": 1
         }
       },
       {
-        "text": "说理解，没被接住的那一点情绪会自己放在心里留很久。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "不再提起，却忍不住想是不是我对这段关系的分量判断错了。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "说“我也没等你”，其实等了很久，事后又觉得自己很别扭。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "早上就忍不住质问，昨晚的等待已经让情绪积起来了。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "teasing-seriousness",
-    "scene": "玩笑与认真",
-    "text": "你半认真地说想念，对方笑着问“你对谁都这么说吗？”你会？",
-    "options": [
-      {
-        "text": "用一个只有我们知道的细节作回答，相信对方懂就会懂。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "回“爱信不信”，回头又担心对方真的以为我不认真。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "觉得自己的心意被轻视，马上变得不高兴，追问为什么不相信。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "直接说明这句是认真的，也希望知道对方怎么看待我们。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "不急着证明，保持舒服的互动，关系以后怎么走再看。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "回“那你想不想当那个例外”，继续享受这轮拉扯。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "friends-or-date",
-    "scene": "时间分配",
-    "text": "你和朋友的活动与一次临时约会撞了时间，两边都没有提前约定。你更倾向？",
-    "options": [
-      {
-        "text": "比较两边的安排和承诺，再清楚告诉另一边自己为什么这样选。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "按当下最想去的选，不把这一次选择看成感情轻重的证明。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "先轻松周旋一下，看看能不能把两边都安排得有趣。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "设计一个特别的折中玩法，把这次撞期变成新的共同经历。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "更想选约会，也希望对方遇到同样情况时会优先选择我。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "哪边能让我和在意的人多相处一会儿，就更想选哪边。",
         "primary": "depend",
+        "text": "让分享日常和固定联系慢慢变多，生活里有更多一起做的事。",
         "weights": {
           "depend": 3,
-          "gravity": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "small-gift",
-    "scene": "表达好感",
-    "text": "没有节日，你想送对方一个小礼物。哪种做法更像你？",
-    "options": [
-      {
-        "text": "做一个只有对方能破译的东西，藏进你们共同的细节。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "选能长期贴身留着的物件，希望成为对方生活里特殊的记号。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "买一对能一起用的东西，让日常多一些“我们”。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "留意对方最近缺什么，送一件真的能派上用场的物品。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "送一个轻巧不造成负担的东西，不期待它换来更多亲密。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "挑一个能用来打趣的礼物，附一句让人心跳的玩笑。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "forgotten-plan",
-    "scene": "被遗忘的约定",
-    "text": "你提起之前说好的小计划，对方愣了一下：“原来我们说过这个？”你会？",
-    "options": [
-      {
-        "text": "温和提醒一下，如果对方不方便，也不会继续推着实现。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "表面说只是随口一提，心里却一直记得自己当时有多期待。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "觉得是自己把一句客套话看得太重，慢慢不想再提要求。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "认真翻出当时的聊天，想知道为什么这件事对双方分量不同。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "先重新约一个确定的时间，只要之后还能一起完成就好。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "把需要准备的事情理好，给对方一个容易参与的新安排。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "talk-or-fix",
-    "scene": "陪伴方式",
-    "text": "对方连续抱怨同一件事，却迟迟不采取行动。你比较容易怎么做？",
-    "options": [
-      {
-        "text": "忍不住说“那你倒是做啊”，说完又为太尖锐而后悔。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "在重复里逐渐烦躁，情绪一上来就把自己的不满也倒出来。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "再帮着拆一次问题，甚至想替对方先做掉最麻烦的一步。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "继续听，但会留出自己的休息时间，不把全部情绪接过来。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "问这件事到底触动了什么，愿意一起聊更深的原因。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "担心自己一直安慰得不好，对方才始终没有好起来。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "share-everything",
-    "scene": "亲密边界",
-    "text": "对方希望你把每天的行程都告诉他，理由是“这样才有安全感”。你会？",
-    "options": [
-      {
-        "text": "不太愿意把联系变成汇报，自然想说时会说，不想形成制度。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "愿意讲生活，但有些私人情绪和细节还是想先留给自己。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "担心拒绝会让对方失望，勉强答应后又觉得自己很疲惫。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "先回“你管那么多干嘛”，之后又怕这句话让对方不安。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "立刻觉得自己被怀疑，忍不住在当下激烈地反问回去。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "明确说哪些可以分享、哪些需要保留，接受不了时也会坚持。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "define-flirting",
-    "scene": "暧昧被点破",
-    "text": "朋友当着对方的面问：“你俩到底有没有意思？”你最可能？",
-    "options": [
-      {
-        "text": "脱口否认，之后却反复担心对方因此不再靠近。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "紧张到情绪明显变化，很在意对方此刻的每一个表情。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "不替对方表态，但会清楚承认自己的想法。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "说相处舒服就先相处，不觉得现在必须给出一个确定身份。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "接一句“这得问他给不给机会”，把气氛继续停在心动边缘。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "给你们的关系起个只有两个人听得懂的奇怪代号。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "trip-conflict",
-    "scene": "共同计划",
-    "text": "一起旅行时，你很想去的地方对方毫无兴趣，还想临时分开行动。你会？",
-    "options": [
-      {
-        "text": "各自玩想玩的，晚点汇合就好，不觉得分开会破坏这次旅行。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "用撒娇或打趣争取一下，让对方改变主意的过程也有点好玩。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "想一个出乎意料的新去处，看看能不能同时勾起两个人的兴趣。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "希望对方这次为我留下，同行本身对我比景点还重要。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "更愿意跟着对方走，错过景点也不想独自玩半天。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "把双方最看重的项目排清楚，接受有些行程确实需要取舍。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "after-good-date",
-    "scene": "约会之后",
-    "text": "一次约会很愉快，但分开后对方没有主动聊起下一次。你会先怎么做？",
-    "options": [
-      {
-        "text": "直接想约下一次，只有再次被选择，今天的快乐才更踏实。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "找个日常小话题继续聊，不想这次见面结束后就断了连接。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "问对方是否安全到家，记着今天提过的需求，再找机会照顾。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "真诚说今天很开心，然后给双方一点空白，不主动填满。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "发一句俏皮的回味，把气氛重新点起来，先不急着问关系。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "发一首歌、一张图或一个梗，延续今天那个独有的小世界。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "distance-months",
-    "scene": "距离变化",
-    "text": "对方可能去别的城市几个月，问你怎么看。哪种回应更接近你的真实想法？",
-    "options": [
-      {
-        "text": "需要一点时间才能讲出这件事带来的复杂情绪。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "不想拖累对方，嘴上支持，心里却越来越担心自己会被落下。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "最想先确认关系是否仍然坚定，距离可以谈，位置不能模糊。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "最关心以后怎么见面、怎么联系，怕日常参与感突然变少。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "先一起查出行和生活安排，想把陌生环境里的麻烦降下来。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "支持对方的选择，也会保留自己的节奏，不承诺随时在线。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "repeated-disagreement",
-    "scene": "分歧反复",
-    "text": "你们第三次为了同一件事争执。此时你更可能采取哪种做法？",
-    "options": [
-      {
-        "text": "这次很难只谈眼前的一件事，之前积累的委屈会一起涌上来。",
-        "primary": "landmine",
-        "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "先改一个具体安排，哪怕由我多承担一点，也想让问题停下来。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "先让对方把感受讲完，但会说我今晚能聊到几点。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "回到第一次争执时的感受，想找出一直没被说透的那部分。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "越来越觉得是自己不适合被亲近，连继续解释也有些没力气。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "先把话说得更绝，冷静后又被自己的态度折磨。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
           "landmine": 1
         }
       }
     ]
   },
   {
-    "id": "asked-inner-world",
-    "scene": "暴露脆弱",
-    "text": "对方说“你总在听我说，但我好像不太知道你心里在想什么”。你会？",
+    "id": "show-affection",
+    "scene": "表达在意",
+    "text": "对方问：“你平时是怎么表达在意的？”哪个回答更贴近你？",
     "options": [
       {
-        "text": "挑一段真正重要的经历慢慢讲，宁愿说少一点，也想说得深。",
-        "primary": "ocean",
+        "primary": "signal",
+        "text": "分享一个特别的梗、歌或小东西，希望对方能接住我的频道。",
         "weights": {
-          "ocean": 3,
-          "utsu": 1
+          "signal": 3,
+          "flirt": 1
         }
       },
       {
-        "text": "想说却先担心那些消极想法会把对方吓走，仍会缩回去。",
-        "primary": "utsu",
+        "primary": "quiet",
+        "text": "表达通常很简短，即使很在意，语气和表情也未必有明显变化。",
         "weights": {
-          "utsu": 3,
+          "quiet": 3,
           "ocean": 1
         }
       },
       {
-        "text": "回“有什么好知道的”，之后却很懊恼自己又把门关上了。",
-        "primary": "tsunkure",
+        "primary": "contrast",
+        "text": "别人面前和私下很不一样，亲近的人才能看到我另一套相处模式。",
         "weights": {
-          "tsunkure": 3,
-          "landmine": 1
+          "contrast": 3,
+          "natural": 1
         }
       },
       {
-        "text": "马上感到不被理解，先反问是不是之前的表达都不算数。",
-        "primary": "landmine",
+        "primary": "tsundere",
+        "text": "直接说喜欢有些别扭，常嘴上淡淡的，行动上却很上心。",
         "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "说清哪些我愿意分享、哪些暂时还不准备好，约个合适的时间。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "先讲当下正在想的小事，不急着挖很深，也不觉得必须交换全部。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
+          "tsundere": 3,
+          "explosive": 1
         }
       }
     ]
   },
   {
-    "id": "invitation-declined",
-    "scene": "邀请被拒",
-    "text": "你鼓起勇气发出邀请，对方说这次不去，但没有表现出别的不满。你最容易？",
+    "id": "missed-call",
+    "scene": "暂时联系不上",
+    "text": "你想找对方聊一件事，电话没接通，暂时也没收到解释。你更可能怎么做？",
     "options": [
       {
-        "text": "当下明显冷下来，对方简单的拒绝会被我感受成一种推开。",
         "primary": "landmine",
+        "text": "会留意有没有其他动态，忍不住猜是不是在避开我。",
         "weights": {
           "landmine": 3,
-          "tsunkure": 1
+          "yandere": 1
         }
       },
       {
-        "text": "接受这次拒绝，再根据之后是否有来有往决定要不要继续邀请。",
-        "primary": "clear",
+        "primary": "natural",
+        "text": "先当作没听见或不方便接，把要说的事直接留言就好。",
         "weights": {
-          "clear": 3,
+          "natural": 3,
           "buoyancy": 1
         }
       },
       {
-        "text": "马上换个安排，没去成也不影响我享受今天。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "回一句“错过这次，下次可要排队”，用轻快的话保留火花。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "换一个更奇特的小邀请，想试试是不是只有原来的活动没对上。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "说“我也就随便问问”，随后反复后悔自己表现得太生硬。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "same-frequency",
-    "scene": "心动取舍",
-    "text": "你可以和喜欢的人多相处一晚，但安排只能由一方来定。你最想争取的是？",
-    "options": [
-      {
-        "text": "留一点游戏感和意外，让今晚出现几次互相试探的心动。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "做一件足够特别、以后能变成你们独家暗号的事。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "让这一晚明确只属于彼此，不被其他人或临时安排打断。",
         "primary": "gravity",
+        "text": "留一句这件事对我很重要，希望对方有空后认真回应。",
         "weights": {
           "gravity": 3,
           "depend": 1
         }
       },
       {
-        "text": "不挑具体内容，只要能一直一起行动就会觉得满足。",
-        "primary": "depend",
+        "primary": "control",
+        "text": "想约定以后联系不上的处理方式，最好有个能照着做的规则。",
         "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "先把彼此的时间和界限讲清，避免开心之后留下不舒服的勉强。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "不用安排得太满，想走就走、想坐就坐，舒服地待着就好。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
+          "control": 3,
+          "guard": 1
         }
       }
     ]
   },
   {
-    "id": "future-question",
-    "scene": "关系去向",
-    "text": "对方问“你希望我们以后是什么样？”你第一句更想说什么？",
+    "id": "friend-unhappy",
+    "scene": "对方心情不好",
+    "text": "在意的人告诉你，今天过得很不顺。你更容易先怎么回应？",
     "options": [
       {
-        "text": "“想有很多普通的日常可以一起过，大小事都能互相说。”",
-        "primary": "depend",
+        "primary": "flirt",
+        "text": "先用熟悉的玩笑或打趣让气氛松一点，再接着陪对方聊。",
         "weights": {
-          "depend": 3,
-          "gravity": 1
+          "flirt": 3,
+          "signal": 1
         }
       },
       {
-        "text": "“希望你遇到事情时知道能找我，也希望我们能照顾好彼此。”",
+        "primary": "regret",
+        "text": "会想到自己以前也有类似的遗憾，讲着讲着又回到那段往事。",
+        "weights": {
+          "regret": 3,
+          "tsunkure": 1
+        }
+      },
+      {
         "primary": "guard",
+        "text": "问眼下有什么能帮上的，想替对方解决一件具体的小麻烦。",
         "weights": {
           "guard": 3,
           "moon": 1
         }
       },
       {
-        "text": "“希望我们互相理解，也不因为靠近就失去自己的空间。”",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "先轻轻逗一句，看看对方露出的态度，再决定讲多少认真。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
-        }
-      },
-      {
-        "text": "描述一个很私人、可能有点奇怪的共同生活画面。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "“我想成为你明确选择、不会轻易放手的那个人。”",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      }
-    ]
-  },
-  {
-    "id": "costly-choice",
-    "scene": "重要抉择",
-    "text": "如果这段关系只能优先满足一件事，其他方面暂时要让步，你最难放弃哪一件？",
-    "options": [
-      {
-        "text": "难过时仍然愿意接住我。热闹少一点可以，但不想脆弱一出现就被嫌弃。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "被明确放在特别的位置。少一点轻松可以，但不想一直猜自己重不重要。",
-        "primary": "gravity",
-        "weights": {
-          "gravity": 3,
-          "depend": 1
-        }
-      },
-      {
-        "text": "足够的日常陪伴。安排普通一点可以，但不想很久都参与不了彼此。",
-        "primary": "depend",
-        "weights": {
-          "depend": 3,
-          "gravity": 1
-        }
-      },
-      {
-        "text": "遇事能切实照顾彼此。甜话少一点可以，但不想困难时各自承担。",
-        "primary": "guard",
-        "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "温柔又不被过度侵入。热烈少一点可以，但不想每件心事都必须交出。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
-          "guard": 1
-        }
-      },
-      {
-        "text": "内心能被深刻理解。表达慢一点可以，但不想重要感受永远停在表面。",
         "primary": "ocean",
+        "text": "认真听完，慢慢理解那些没直接说出来的委屈。",
         "weights": {
           "ocean": 3,
           "utsu": 1
@@ -1961,310 +1009,429 @@
     ]
   },
   {
-    "id": "hurt-and-move",
-    "scene": "受伤后的第一步",
-    "text": "你确定自己被一句话伤到了，但对方还没察觉。你更容易先做哪件事？",
+    "id": "busy-week",
+    "scene": "各自忙碌",
+    "text": "接下来一周你们都会比较忙，见面和聊天都可能变少。你最想怎么安排？",
     "options": [
       {
-        "text": "先想怎么把局面修好，之后再找机会说自己的不舒服。",
-        "primary": "guard",
+        "primary": "yandere",
+        "text": "想先约好一段只属于我们的时间，不希望那点空闲又被别人占去。",
         "weights": {
-          "guard": 3,
+          "yandere": 3,
+          "control": 1
+        }
+      },
+      {
+        "primary": "utsu",
+        "text": "嘴上答应没问题，心里却容易失落，担心自己慢慢没那么重要。",
+        "weights": {
+          "utsu": 3,
+          "regret": 1
+        }
+      },
+      {
+        "primary": "depend",
+        "text": "每天留一点能稳定联系的时间，哪怕只分享几件小事。",
+        "weights": {
+          "depend": 3,
+          "landmine": 1
+        }
+      },
+      {
+        "primary": "buoyancy",
+        "text": "先各自忙，有空再自然接上，不想让联系变成额外任务。",
+        "weights": {
+          "buoyancy": 3,
+          "natural": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "direct-compliment",
+    "scene": "被认真夸奖",
+    "text": "对方认真夸你，说和你相处很开心。你更常有什么反应？",
+    "options": [
+      {
+        "primary": "contrast",
+        "text": "在人前可能很克制，私下却会一下变得爱撒娇或特别话多。",
+        "weights": {
+          "contrast": 3,
+          "flirt": 1
+        }
+      },
+      {
+        "primary": "quiet",
+        "text": "回应一句谢谢，表情变化不大，不太会接着讲很多。",
+        "weights": {
+          "quiet": 3,
+          "clear": 1
+        }
+      },
+      {
+        "primary": "tsundere",
+        "text": "有点不好意思，嘴上淡化一下，过后却会偷偷开心很久。",
+        "weights": {
+          "tsundere": 3,
+          "tsunkure": 1
+        }
+      },
+      {
+        "primary": "gravity",
+        "text": "会认真回应对方有多重要，也想让对方知道自己的投入。",
+        "weights": {
+          "gravity": 3,
+          "depend": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "forgot-promise",
+    "scene": "约定被忘记",
+    "text": "一个不算严重、但你记着的小约定被对方忘了。你更倾向怎么处理？",
+    "options": [
+      {
+        "primary": "regret",
+        "text": "会反复想当初说好时的情景，这个没完成的小遗憾不容易翻篇。",
+        "weights": {
+          "regret": 3,
+          "ocean": 1
+        }
+      },
+      {
+        "primary": "clear",
+        "text": "直接提醒这件事对自己有意义，再商量补上或调整约定。",
+        "weights": {
+          "clear": 3,
           "moon": 1
         }
       },
       {
-        "text": "仍然温和相处，同时给自己留一点距离，暂时不要求解释。",
-        "primary": "moon",
+        "primary": "control",
+        "text": "想把约定记下来，设提醒或定个规则，减少以后再发生。",
         "weights": {
-          "moon": 3,
-          "guard": 1
+          "control": 3,
+          "yandere": 1
         }
       },
       {
-        "text": "把那句话和自己的感受写下来，等理解清楚再决定怎么说。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
-        }
-      },
-      {
-        "text": "反复把问题归到自己身上，越来越不想打扰别人。",
-        "primary": "utsu",
-        "weights": {
-          "utsu": 3,
-          "ocean": 1
-        }
-      },
-      {
-        "text": "先冷硬地顶回去，随后又为自己的反应后悔。",
-        "primary": "tsunkure",
-        "weights": {
-          "tsunkure": 3,
-          "landmine": 1
-        }
-      },
-      {
-        "text": "当下的委屈会直接表现出来，很难先装作什么都没发生。",
         "primary": "landmine",
+        "text": "心里会先被刺一下，容易从这件小事联想到对方在不在意。",
         "weights": {
           "landmine": 3,
-          "tsunkure": 1
+          "explosive": 1
         }
       }
     ]
   },
   {
-    "id": "unresolved-ending",
-    "scene": "没聊完的夜晚",
-    "text": "一次重要谈话暂时没有结论，对方说“明天再聊吧”。你离开后最可能？",
+    "id": "small-surprise",
+    "scene": "准备小惊喜",
+    "text": "你准备送对方一个不贵的小惊喜。你的做法更像哪一种？",
     "options": [
       {
-        "text": "越来越往坏处想，觉得可能是自己不够好，难以从低落中抽离。",
-        "primary": "utsu",
+        "primary": "guard",
+        "text": "挑对方最近正好用得上的东西，实用、贴心最重要。",
         "weights": {
-          "utsu": 3,
-          "ocean": 1
+          "guard": 3,
+          "gravity": 1
         }
       },
       {
-        "text": "回想自己那些嘴硬的话，越想越后悔，却仍不容易先发消息。",
-        "primary": "tsunkure",
+        "primary": "explosive",
+        "text": "被提前猜中时会急着说“别问了”，其实还在很认真地准备。",
         "weights": {
-          "tsunkure": 3,
-          "landmine": 1
+          "explosive": 3,
+          "tsundere": 1
         }
       },
       {
-        "text": "很快又忍不住追发消息，悬而未决的感觉让情绪明显起伏。",
-        "primary": "landmine",
+        "primary": "natural",
+        "text": "直接问喜欢什么；问完才反应过来，好像把惊喜提前说破了。",
         "weights": {
-          "landmine": 3,
-          "tsunkure": 1
-        }
-      },
-      {
-        "text": "确认明天什么时候聊，然后按约定暂停，不连夜逼出答案。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
+          "natural": 3,
           "buoyancy": 1
         }
       },
       {
-        "text": "先睡一觉做自己的事，相信有些事情不需要在今晚被彻底解决。",
-        "primary": "buoyancy",
+        "primary": "signal",
+        "text": "找一个和共同记忆或私人梗有关的东西，别人未必看得懂。",
         "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "表面平静，独自把整段谈话从头想一遍，找真正卡住的感受。",
-        "primary": "ocean",
-        "weights": {
-          "ocean": 3,
-          "utsu": 1
+          "signal": 3,
+          "contrast": 1
         }
       }
     ]
   },
   {
-    "id": "after-defense",
-    "scene": "放下防御",
-    "text": "你很在意对方，却一直没有说清楚。这次对方终于直问：“你到底在不在乎？”你会？",
+    "id": "after-argument",
+    "scene": "分歧之后",
+    "text": "一次小争执已经结束，日常相处也恢复了。你更常出现哪种后续？",
     "options": [
       {
-        "text": "直接说在乎，也把能承诺和不能承诺的部分一起说明白。",
-        "primary": "clear",
-        "weights": {
-          "clear": 3,
-          "buoyancy": 1
-        }
-      },
-      {
-        "text": "坦诚说喜欢相处，但不想让一个态度变成必须随时证明的任务。",
-        "primary": "buoyancy",
-        "weights": {
-          "buoyancy": 3,
-          "clear": 1
-        }
-      },
-      {
-        "text": "先用一句撩人的话回应，等气氛轻松一点再讲认真。",
         "primary": "flirt",
+        "text": "找个轻松话题、逗对方一下，先把重新靠近的气氛带回来。",
         "weights": {
           "flirt": 3,
           "signal": 1
         }
       },
       {
-        "text": "用你们之间最独特的细节回答，比套用标准告白更自然。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "先说“这还用问”，话一出口就后悔，之后才想补上真实心意。",
         "primary": "tsunkure",
+        "text": "还在后悔自己刚才的语气，想修复，又有点难开口。",
         "weights": {
           "tsunkure": 3,
-          "landmine": 1
+          "utsu": 1
         }
       },
       {
-        "text": "情绪一下上来，先追问为什么自己的在意还会被怀疑。",
-        "primary": "landmine",
+        "primary": "ocean",
+        "text": "表面恢复平静，心里仍需要时间把整件事慢慢消化。",
         "weights": {
-          "landmine": 3,
-          "tsunkure": 1
+          "ocean": 3,
+          "quiet": 1
+        }
+      },
+      {
+        "primary": "moon",
+        "text": "会温柔回应对方，但暂时留一点距离，让自己缓一缓。",
+        "weights": {
+          "moon": 3,
+          "guard": 1
         }
       }
     ]
   },
   {
-    "id": "what-to-risk",
-    "scene": "靠近的代价",
-    "text": "继续靠近一个人，总要承受一点不舒服。下面哪一种取舍，你更愿意接受？",
+    "id": "your-priority",
+    "scene": "留给关系的时间",
+    "text": "一周很满，终于有一小段可以自己安排的时间。关于在意的人，你更接近哪种想法？",
     "options": [
       {
-        "text": "宁可有些表达暂时不被理解，也想让对方看到我真正独特的一面。",
-        "primary": "signal",
-        "weights": {
-          "signal": 3,
-          "flirt": 1
-        }
-      },
-      {
-        "text": "宁可承担更重的牵挂，也想要一段彼此都认定的特别关系。",
         "primary": "gravity",
+        "text": "想认真留给对方，让这段关系得到实实在在的投入。",
         "weights": {
           "gravity": 3,
           "depend": 1
         }
       },
       {
-        "text": "宁可压缩一点独处时间，也想把更多日常交给两个人一起过。",
-        "primary": "depend",
+        "primary": "utsu",
+        "text": "想约对方，又容易担心自己会打扰，犹豫着先把邀请放回心里。",
         "weights": {
-          "depend": 3,
-          "gravity": 1
+          "utsu": 3,
+          "landmine": 1
         }
       },
       {
-        "text": "宁可暂时少一点亲密，也要先确认边界和期待能否谈拢。",
-        "primary": "clear",
+        "primary": "regret",
+        "text": "会想拿这段时间补上以前错过的约定，总惦记那个没完成的片段。",
         "weights": {
-          "clear": 3,
-          "buoyancy": 1
+          "regret": 3,
+          "tsunkure": 1
         }
       },
       {
-        "text": "宁可少一点确定性，也不想为了安心把彼此的生活绑得太紧。",
         "primary": "buoyancy",
+        "text": "先看当天想做什么，能自然碰上就好，不一定提前占满。",
         "weights": {
           "buoyancy": 3,
           "clear": 1
-        }
-      },
-      {
-        "text": "宁可晚一点给关系下定义，也想保留互动里轻快的试探。",
-        "primary": "flirt",
-        "weights": {
-          "flirt": 3,
-          "signal": 1
         }
       }
     ]
   },
   {
-    "id": "last-response",
-    "scene": "最后一个情境",
-    "text": "对方问：“如果我只能先学会一种爱你的方式，你最希望是哪一种？”你会选？",
+    "id": "separate-evening",
+    "scene": "对方有别的安排",
+    "text": "对方这晚想单独去参加自己的活动，不能陪你。哪种反应更接近你？",
     "options": [
       {
-        "text": "在我真的需要时和我一起处理事情，也愿意接受我对你的照顾。",
-        "primary": "guard",
+        "primary": "control",
+        "text": "想把去哪里、几点结束和怎么联系先说定，不太喜欢完全没安排。",
         "weights": {
-          "guard": 3,
-          "moon": 1
-        }
-      },
-      {
-        "text": "温柔地理解我，同时允许我有不必解释、暂时独处的部分。",
-        "primary": "moon",
-        "weights": {
-          "moon": 3,
+          "control": 3,
           "guard": 1
         }
       },
       {
-        "text": "陪我保留一点调情和新鲜感，不要太快把相处变成例行公事。",
-        "primary": "flirt",
+        "primary": "depend",
+        "text": "可以各自活动，但希望结束后聊一会儿、分享一下彼此的晚上。",
         "weights": {
-          "flirt": 3,
+          "depend": 3,
+          "gravity": 1
+        }
+      },
+      {
+        "primary": "moon",
+        "text": "温柔地祝对方玩得开心，自己也留一点不被打扰的安静时间。",
+        "weights": {
+          "moon": 3,
+          "ocean": 1
+        }
+      },
+      {
+        "primary": "yandere",
+        "text": "会很在意活动里有哪些人，想让对方更偏向选择和我待在一起。",
+        "weights": {
+          "yandere": 3,
+          "regret": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "others-see-you",
+    "scene": "熟悉你的人",
+    "text": "熟悉的人和不太熟的人，对你的评价会是什么样？选更接近的一种。",
+    "options": [
+      {
+        "primary": "tsundere",
+        "text": "熟悉的人知道我嘴硬，越在意，越不容易直接承认。",
+        "weights": {
+          "tsundere": 3,
+          "explosive": 1
+        }
+      },
+      {
+        "primary": "natural",
+        "text": "都说我比较直，有时别人绕了弯，我还在认真按字面理解。",
+        "weights": {
+          "natural": 3,
           "signal": 1
         }
       },
       {
-        "text": "听懂我那些不按常理的表达，愿意走进只有我们懂的小世界。",
-        "primary": "signal",
+        "primary": "quiet",
+        "text": "大多都觉得我话少、表情淡，不容易从外在看出心情。",
         "weights": {
-          "signal": 3,
+          "quiet": 3,
+          "buoyancy": 1
+        }
+      },
+      {
+        "primary": "contrast",
+        "text": "差别挺大，亲近后才会发现我还有很不一样的一面。",
+        "weights": {
+          "contrast": 3,
           "flirt": 1
         }
-      },
+      }
+    ]
+  },
+  {
+    "id": "feeling-left-out",
+    "scene": "没被接住的瞬间",
+    "text": "你说了一件很在意的事，对方当时反应很淡。哪种后续更常发生在你身上？",
+    "options": [
       {
-        "text": "坚定地选择我，让我知道我在你的心里不是随时可以被替换的。",
-        "primary": "gravity",
+        "primary": "explosive",
+        "text": "先急着追问“你到底有没有在听”，情绪出来后才说得清自己在意什么。",
         "weights": {
-          "gravity": 3,
-          "depend": 1
+          "explosive": 3,
+          "contrast": 1
         }
       },
       {
-        "text": "稳定地出现在我的日常里，让分享、见面和回应有持续的连接。",
-        "primary": "depend",
+        "primary": "landmine",
+        "text": "会马上留意对方的态度变化，委屈或生气来得比较快。",
         "weights": {
-          "depend": 3,
-          "gravity": 1
+          "landmine": 3,
+          "yandere": 1
+        }
+      },
+      {
+        "primary": "clear",
+        "text": "换个说法讲清自己想被怎样回应，不方便就约个时间再聊。",
+        "weights": {
+          "clear": 3,
+          "control": 1
+        }
+      },
+      {
+        "primary": "tsunkure",
+        "text": "回一句硬话把自己撑住，之后又后悔没把真实感受好好讲出来。",
+        "weights": {
+          "tsunkure": 3,
+          "utsu": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "comfortable-connection",
+    "scene": "最自然的靠近",
+    "text": "抛开特殊情况，下面哪种日常互动最像你主动靠近一个人的方式？",
+    "options": [
+      {
+        "primary": "ocean",
+        "text": "先认真听、慢慢了解，信任够了再讲自己心里比较深的部分。",
+        "weights": {
+          "ocean": 3,
+          "quiet": 1
+        }
+      },
+      {
+        "primary": "signal",
+        "text": "分享有趣的联想、爱好和暗号，看看对方能不能接住我的频道。",
+        "weights": {
+          "signal": 3,
+          "natural": 1
+        }
+      },
+      {
+        "primary": "flirt",
+        "text": "用打趣、夸赞和一点暧昧，把平常的聊天变得有火花。",
+        "weights": {
+          "flirt": 3,
+          "tsundere": 1
+        }
+      },
+      {
+        "primary": "guard",
+        "text": "留意对方需要什么，做点能帮上忙、让生活轻松的小事。",
+        "weights": {
+          "guard": 3,
+          "moon": 1
         }
       }
     ]
   }
 ];
-
-  const decisionOrder=questions.map((_,i)=>questions.length-1-i);
-  function isValidAnswer(index,value){return Number.isInteger(value)&&value>=0&&value<questions[index].options.length;}
-  function calculate(answers){
-    if(!Array.isArray(answers)||answers.length!==questions.length||Array.from(answers).some((v,i)=>!isValidAnswer(i,v)))throw new Error('请完成全部情境题后再生成报告。');
-    const selected=answers.map((v,i)=>questions[i].options[v]);
-    const raw=Object.fromEntries(types.map(t=>[t.id,0]));
-    selected.forEach(option=>Object.entries(option.weights).forEach(([id,points])=>raw[id]+=points));
-    // 优先比较最后六个取舍情境，再回看其他题的具体选择。
-    // 同一道题的3分主倾向与1分次倾向不会产生相同的证据向量。
-    const compareEvidence=(a,b)=>{
-      for(const i of decisionOrder){const diff=(selected[i].weights[b.id]||0)-(selected[i].weights[a.id]||0);if(diff)return diff;}
-      return a.index-b.index;
-    };
-    const ranked=types.map((t,index)=>({...t,index,raw:raw[t.id],bonus:0,score:raw[t.id]}));
-    ranked.sort((a,b)=>b.raw-a.raw||compareEvidence(a,b));
-    const decisionBonusUsed=ranked[0].raw===ranked[1].raw;
-    // 主分相同才按具体情境证据确定主系，计入2分判别分，绝不随机抽取。
-    if(decisionBonusUsed){ranked[0].bonus=2;ranked[0].score+=2;}
-    ranked.sort((a,b)=>b.score-a.score||compareEvidence(a,b));
-    const total=ranked.reduce((sum,t)=>sum+t.score,0);
-    ranked.forEach(t=>{t.exact=t.score/total*1000;t.units=Math.floor(t.exact);});
-    const byRemainder=[...ranked].sort((a,b)=>(b.exact-b.units)-(a.exact-a.units)||ranked.indexOf(a)-ranked.indexOf(b));
-    const remaining=1000-ranked.reduce((sum,t)=>sum+t.units,0);
-    for(let i=0;i<remaining;i++)byRemainder[i].units++;
-    ranked.forEach(t=>t.percent=t.units/10);
-    return {ranked,primary:ranked[0],secondary:ranked[1],total,decisionBonusUsed,close:ranked[0].raw-ranked[1].raw<=2};
-  }
-  root.FeelingQuiz={version:2,types,questions,isValidAnswer,calculate};
-  if(typeof module!=='undefined')module.exports=root.FeelingQuiz;
+const reverseQuestions=questions.map((_,i)=>questions.length-1-i);
+function isValidAnswer(index,value){return Number.isInteger(index)&&index>=0&&index<questions.length&&Number.isInteger(value)&&value>=0&&value<questions[index].options.length;}
+function calculate(answers){
+  if(!Array.isArray(answers)||answers.length!==questions.length||Array.from(answers).some((v,i)=>!isValidAnswer(i,v)))throw new Error('请完成全部25道情境题后再生成报告。');
+  const selected=answers.map((v,i)=>questions[i].options[v]);
+  const raw=Object.fromEntries(types.map(t=>[t.id,0]));
+  const primaryHits=Object.fromEntries(types.map(t=>[t.id,0]));
+  const blocks=Object.fromEntries(types.map(t=>[t.id,Array(5).fill(0)]));
+  selected.forEach((option,i)=>{
+    primaryHits[option.primary]++;
+    for(const [id,points] of Object.entries(option.weights)){raw[id]+=points;blocks[id][Math.floor(i/5)]+=points;}
+  });
+  const compareEvidence=(a,b)=>{
+    let diff=primaryHits[b.id]-primaryHits[a.id];if(diff)return diff;
+    // Every five-question block offers every type one primary and one secondary opportunity.
+    for(let block=4;block>=0;block--){diff=blocks[b.id][block]-blocks[a.id][block];if(diff)return diff;}
+    for(const i of reverseQuestions){diff=(selected[i].weights[b.id]||0)-(selected[i].weights[a.id]||0);if(diff)return diff;}
+    return a.index-b.index;
+  };
+  const ranked=types.map((t,index)=>({...t,index,raw:raw[t.id],primaryHits:primaryHits[t.id],bonus:0,score:raw[t.id]}));
+  ranked.sort((a,b)=>b.raw-a.raw||compareEvidence(a,b));
+  const decisionBonusUsed=ranked[0].raw===ranked[1].raw;
+  if(decisionBonusUsed){ranked[0].bonus=1;ranked[0].score++;}
+  ranked.sort((a,b)=>b.score-a.score||compareEvidence(a,b));
+  const total=ranked.reduce((sum,t)=>sum+t.score,0);
+  ranked.forEach(t=>{t.exact=t.score/total*1000;t.units=Math.floor(t.exact);});
+  const byRemainder=[...ranked].sort((a,b)=>(b.exact-b.units)-(a.exact-a.units)||ranked.indexOf(a)-ranked.indexOf(b));
+  const remaining=1000-ranked.reduce((sum,t)=>sum+t.units,0);
+  for(let i=0;i<remaining;i++)byRemainder[i].units++;
+  ranked.forEach(t=>t.percent=t.units/10);
+  return {ranked,primary:ranked[0],secondary:ranked[1],total,decisionBonusUsed,close:ranked[0].raw-ranked[1].raw<=2};
+}
+root.FeelingQuiz={version:3,title:'20种情感人设测试',types,questions,isValidAnswer,calculate};
+if(typeof module!=='undefined')module.exports=root.FeelingQuiz;
 
 })(typeof globalThis!=='undefined'?globalThis:this);

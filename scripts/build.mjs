@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import './generate-quiz.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const web = path.join(root, 'web'), dist = path.join(root, 'dist');
 let local = {};
@@ -26,6 +27,7 @@ await cp(web, dist, { recursive: true });
 await writeFile(path.join(dist, 'config.js'), 'window.FEELING_CONFIG = ' + JSON.stringify({ supabaseUrl, supabaseKey, icpNumber: env.ICP_NUMBER || defaults.icpNumber || '' }) + ';\n');
 await writeFile(path.join(dist, '.nojekyll'), '');
 await cp(path.join(web, 'quiz-data.js'), path.join(root, 'supabase/functions/quiz-reports/quiz-data.js'));
+await cp(path.join(web, 'quiz-v2.js'), path.join(root, 'supabase/functions/quiz-reports/quiz-v2.js'));
 const assets = (await readdir(dist)).filter(name => !['sw.js', '.nojekyll'].includes(name)).sort();
 const digest = createHash('sha256');
 for (const name of assets) digest.update(name).update(await readFile(path.join(dist, name)));
@@ -33,9 +35,17 @@ const version = digest.digest('hex').slice(0, 16);
 const sw = `const CACHE='feeling-${version}';
 const ROOT=new URL('./',self.location).href;
 const ASSETS=${JSON.stringify(assets)}.map(p=>new URL(p,ROOT).href);
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-// Wait for existing test tabs to close before activating a different version.
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('feeling-')&&k!==CACHE).map(k=>caches.delete(k))))));
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+// Upgrade open homepages after the complete asset set is cached. In-progress
+// tests/reports stay in memory; the backend continues to accept version 2.
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith('feeling-')&&k!==CACHE).map(k=>caches.delete(k)));
+ await self.clients.claim();
+ for(const client of await self.clients.matchAll({type:'window'})){
+   const url=new URL(client.url);
+   if(url.href.startsWith(ROOT)&&(!url.hash||url.hash==='#home'))await client.navigate(client.url);
+ }
+})()));
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(ROOT))return;

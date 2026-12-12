@@ -7,7 +7,7 @@ function client(fetcher, saved = {}) {
   const data = new Map(Object.entries(saved));
   const context = {
     window: { FEELING_CONFIG: { supabaseUrl: 'https://test.supabase.co', supabaseKey: 'sb_publishable_public' } },
-    navigator: {}, FeelingQuiz: { version: 2 }, AbortSignal, Date,
+    navigator: {}, FeelingQuiz: { version: 3 }, AbortSignal, Date,
     localStorage: { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) }, fetch: fetcher
   };
   vm.runInNewContext(code, context); return context.window.FeelingCloud;
@@ -25,7 +25,7 @@ test('loading the quiz and reading empty history make no backend or anonymous si
 test('cloud network failure is explicit and does not retry or erase browser progress', async () => {
   let calls = 0;
   const api = client(() => { calls++; throw Error('offline'); });
-  await assert.rejects(api.save(Array(36).fill(0)), /仍可继续答题并保存结果卡/);
+  await assert.rejects(api.save(Array(25).fill(0)), /仍可继续答题并保存结果卡/);
   assert.equal(calls, 1);
 });
 
@@ -36,7 +36,7 @@ test('only explicit save creates an anonymous identity and passes a user JWT to 
     if (url.endsWith('/signup')) return Response.json({ access_token: 'user.jwt.signature', refresh_token: 'private-refresh', expires_in: 3600 });
     return Response.json({ report: { id: 'example' } });
   });
-  const answers = Array(36).fill(3);
+  const answers = Array(25).fill(3);
   await api.save(answers); await api.save(answers);
   assert.equal(calls.filter(c => c.url.endsWith('/signup')).length, 1);
   assert.equal(calls[1].options.headers.Authorization, 'Bearer user.jwt.signature');
